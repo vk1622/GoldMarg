@@ -1,0 +1,5 @@
+node_modules/
+dist/
+server/data/stores.json
+server/data/*.tmp
+uploads/
