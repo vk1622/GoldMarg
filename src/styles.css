@@ -164,6 +164,7 @@ img { display: block; max-width: 100%; }
 .view-all { margin: 35px auto 0; width: fit-content; min-height: 43px; display: flex; font-size: 10px; }
 .empty-state { min-height: 210px; display: grid; place-items: center; color: #827e75; font-size: 13px; border: 1px dashed #ded8cb; }
 .inline-error { padding: 11px 14px; margin: 0 0 15px; background: #fff1ed; color: #9c4339; font-size: 12px; }
+.catalog-notice { padding: 11px 14px; margin: 0 0 15px; background: #f5f0e5; color: #6d5934; font-size: 12px; }
 
 .story-section { display: grid; grid-template-columns: 1fr 1fr; min-height: 565px; background: var(--navy); color: #fff; }
 .story-image { min-height: 565px; position: relative; }

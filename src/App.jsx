@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { products as sampleProducts, shops as sampleShops } from "../shared/catalog.js";
 
 const categories = ["All designs", "Necklaces", "Earrings", "Rings", "Bangles", "Pendants"];
 
@@ -252,6 +253,7 @@ function App() {
   const [requestState, setRequestState] = useState("idle");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [catalogNotice, setCatalogNotice] = useState("");
   const [shopsLoading, setShopsLoading] = useState(true);
   const [shopsError, setShopsError] = useState("");
   const [showStoreForm, setShowStoreForm] = useState(false);
@@ -265,10 +267,16 @@ function App() {
         return response.json();
       })
       .then((data) => {
-        if (active) setProducts(data);
+        if (active) {
+          setProducts(data);
+          setCatalogNotice("");
+        }
       })
       .catch((fetchError) => {
-        if (active) setError(fetchError.message);
+        if (active) {
+          setProducts(sampleProducts);
+          setCatalogNotice(`${fetchError.message} Showing sample designs instead.`);
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -286,10 +294,16 @@ function App() {
         return response.json();
       })
       .then((data) => {
-        if (active) setShops(data);
+        if (active) {
+          setShops(data);
+          setShopsError("");
+        }
       })
       .catch((fetchError) => {
-        if (active) setShopsError(fetchError.message);
+        if (active) {
+          setShops(sampleShops);
+          setShopsError(`${fetchError.message} Showing sample profiles instead.`);
+        }
       })
       .finally(() => {
         if (active) setShopsLoading(false);
@@ -457,6 +471,7 @@ function App() {
             </label>
           </div>
 
+          {catalogNotice && <p className="catalog-notice" role="status">{catalogNotice}</p>}
           {error && !selectedProduct && <div className="inline-error" role="alert">{error}</div>}
           {loading ? (
             <div className="empty-state">Finding something beautiful…</div>
@@ -568,7 +583,7 @@ function App() {
               List your store <Icon name="arrow" size={15} />
             </button>
           </div>
-          {shopsError && <p className="inline-error" role="alert">{shopsError}</p>}
+          {shopsError && <p className="catalog-notice" role="status">{shopsError}</p>}
           {shopsLoading ? (
             <div className="empty-state">Loading local jewellers…</div>
           ) : (
